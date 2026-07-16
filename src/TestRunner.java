@@ -1,5 +1,6 @@
 // ดูโจทย์ วิธีทำใน README.md
 // หน้าที่ของคุณ: ออกแบบ test เอง แล้วเติม check(...) ให้ครบทุก branch
+
 public class TestRunner {
 
     static int pass = 0, fail = 0;
@@ -27,15 +28,25 @@ public class TestRunner {
 
         // TODO: R2 - boundary ความยาว (เช่น 7, 8, 20, 21)
 
+        check("password len < 8", PasswordValidator.validate("asd") == false);
+        check("password len = 8", PasswordValidator.validate("Asdfasdf12") == true);
+        check("password len > 20", PasswordValidator.validate("asdfasdfasdfasdfasdf") == false);
+
         // TODO: R3 - ไม่มีตัวพิมพ์ใหญ่ -> false
 
+        check("password no upper", PasswordValidator.validate("AAAAAAAAA") == false);
         // TODO: R4 - ไม่มีตัวพิมพ์เล็ก -> false
 
+        check("password no lower", PasswordValidator.validate("aaaaaaaaaa") == false);
         // TODO: R5 - ไม่มีตัวเลข -> false
 
+        check("password no digit", PasswordValidator.validate("ASDFasdfasdf") == false);
         // TODO: R6 - มีช่องว่าง -> false
 
+        check("password no spacebar", PasswordValidator.validate("ASDFasd fasdf1234") == false);
         // TODO: boundary อื่นๆ ที่คุณคิดว่าจำเป็น
+
+        check("empty", PasswordValidator.validate("") == false);
 
         System.out.println("==================================");
         System.out.printf("PASS %d / FAIL %d%n", pass, fail);
